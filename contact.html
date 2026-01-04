@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACT | YOUR_NAME</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="contact-page-body">
+
+    <div class="bg-grid-static"></div>
+
+    <a href="index.html" class="back-home-btn">
+        <span class="arrow">←</span> BACK TO SYSTEM
+    </a>
+
+    <div class="contact-terminal">
+        <div class="terminal-header">
+    <div class="window-controls windows-style">
+        <button id="min-btn" class="win-btn minimize" title="最小化">_</button>
+        <button id="max-btn" class="win-btn maximize" title="最大化">□</button>
+        <button id="close-btn" class="win-btn close" title="閉じる">×</button>
+    </div>
+    <span class="terminal-title">CONTACT_FORM.exe</span>
+</div>
+        <div class="terminal-content">
+            <p class="system-msg">
+        <span class="cmd-prefix">></span> 下記のフォームに入力してください <span class="blink-cursor">_</span>
+    </p>
+
+            <form action="#" method="POST" class="cyber-form">
+                
+                <div class="form-group">
+                    <label for="name">NAME <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="お名前を入力" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">EMAIL <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="メールアドレスを入力" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">SUBJECT</label>
+                    <input type="text" id="subject" name="subject" placeholder="件名 (任意)">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">MESSAGE <span class="required">*</span></label>
+                    <textarea id="message" name="message" rows="6" placeholder="お問い合わせ内容を入力してください..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    SEND MESSAGE <span class="btn-icon">→</span>
+                </button>
+
+            </form>
+        </div>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const terminal = document.querySelector('.contact-terminal');
+        const minBtn = document.getElementById('min-btn');
+        const maxBtn = document.getElementById('max-btn');
+        const closeBtn = document.getElementById('close-btn');
+
+        let isMaximized = false;
+
+        // トップに戻る関数（共通処理）
+        // ウィンドウをスッと消してから移動させます
+        function returnToTop() {
+            // 1. まずウィンドウを消すアニメーションを開始（CSSの .hidden クラス利用）
+            terminal.style.transition = 'all 0.3s ease';
+            terminal.style.opacity = '0';
+            terminal.style.transform = 'scale(0.9)'; // 少し縮小して消える
+
+            // 2. アニメーションが終わった頃(300ms後)にトップページへ移動
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 300);
+        }
+
+        // --- 最小化ボタン（_） ---
+        // 押したらトップに戻る
+        minBtn.addEventListener('click', () => {
+            returnToTop();
+        });
+
+        // --- 閉じるボタン（×） ---
+        // 押したらトップに戻る
+        closeBtn.addEventListener('click', () => {
+            returnToTop();
+        });
+
+        // --- 最大化ボタン（□） ---
+        // ここは今まで通り、画面いっぱいに広げる機能
+        maxBtn.addEventListener('click', () => {
+            if (isMaximized) {
+                terminal.classList.remove('maximized');
+                maxBtn.textContent = '□';
+                maxBtn.title = "最大化";
+            } else {
+                terminal.classList.add('maximized');
+                maxBtn.innerHTML = '&#10064;'; // 元に戻すマーク
+                maxBtn.title = "元に戻す";
+            }
+            isMaximized = !isMaximized;
+        });
+    });
+</script>
+
+</body>
+</html>

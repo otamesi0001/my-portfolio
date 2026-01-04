@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORKS_DB | SYSTEM_V2</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="hamburger-menu">
+        <input type="checkbox" id="menu-btn-check">
+        <label for="menu-btn-check" class="menu-btn"><span></span></label>
+        <div class="menu-content">
+            <ul>
+                <li><a href="index.html">Top</a></li>
+                <li><a href="profile.html">PROFILE</a></li>
+                <li><a href="works.html">Works</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="upper-white-area" style="min-height: 100vh;">
+        <div class="container">
+
+            <div class="page-header-block">
+                <div class="header-label">DATABASE</div>
+                <h1 class="header-title">
+                    WORKS_ARCHIVE<span class="blink-cursor">_</span>
+                </h1>
+            </div>
+
+            <div class="works-control-panel">
+                
+                <div class="filter-group">
+                    <span class="filter-label">CATEGORY:</span>
+                    <button class="sys-filter-btn active" data-filter="all">[ ALL ]</button>
+                    <button class="sys-filter-btn" data-filter="motion">[ MOTION_GRAPHICS ]</button>
+                    <button class="sys-filter-btn" data-filter="video">[ VIDEO ]</button>
+                    <button class="sys-filter-btn" data-filter="modeling">[ 3D_MODELING ]</button>
+                    <button class="sys-filter-btn" data-filter="others">[ OTHERS ]</button>
+                </div>
+
+                <div class="search-sort-row">
+                    <div class="search-box">
+                        <span class="search-label">SEARCH_QUERY:</span>
+                        <input type="text" id="work-search" placeholder="Type keywords..." autocomplete="off">
+                    </div>
+                    
+                    <div class="sort-box">
+                        <span class="search-label">SORT_ORDER:</span>
+                        <select id="sort-select" class="sys-select">
+                            <option value="newest">DATE_DESC (NEWEST)</option>
+                            <option value="oldest">DATE_ASC (OLDEST)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="works-grid-container" id="works-grid">
+                </div>
+
+                <div class="works-grid-container" id="works-grid">
+                </div>
+
+            <div id="pagination" class="sys-pagination"></div>
+
+            <div class="result-status">
+                TOTAL_ITEMS: <span id="item-count">0</span> FILES FOUND.
+            </div>
+
+            <div class="result-status">
+                TOTAL_ITEMS: <span id="item-count">0</span> FILES FOUND.
+            </div>
+
+        </div>
+    </div>
+
+    <svg id="path-svg"></svg>
+
+    <div id="work-modal" class="sys-modal-overlay">
+        <div class="sys-modal-window">
+            <div class="sys-window-header">
+                <div class="header-title">
+                    <span class="icon">■</span> FILE_VIEWER.exe : <span id="modal-file-id">Wait...</span>
+                </div>
+                <button id="modal-close-btn" class="sys-close-btn">×</button>
+            </div>
+            
+            <div class="sys-window-body">
+                <div class="modal-img-area">
+                    <img src="" alt="" id="modal-img">
+                </div>
+
+                <div class="modal-info-area">
+                    <div class="modal-scroll-content">
+                        
+                        <div class="modal-meta">
+                            <span class="meta-tag" id="modal-cat">CATEGORY</span>
+                            <span class="meta-date" id="modal-date">DATE</span>
+                        </div>
+
+                        <h2 class="modal-title" id="modal-title">TITLE_HERE</h2>
+
+                        <div class="modal-tools-box">
+                            <span class="tools-label">TOOLS:</span>
+                            <span id="modal-tools">Loading...</span>
+                        </div>
+                        
+                        <div class="modal-detail-text" id="modal-detail">
+                            </div>
+
+                        <div class="modal-actions">
+                            <a href="#" id="modal-link" class="sys-primary-btn" target="_blank">>> LAUNCH PROJECT</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <a href="index.html" class="sys-top-btn">
+        <span class="btn-arrow">◀</span>
+        <span class="btn-text">BACK_PAGE</span>
+    </a>
+    <footer class="site-footer reveal">
+        <div class="footer-decoration-left"></div>
+
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-item hover-effect">
+                    <span class="label">X (Twitter)</span>
+                    <a href="https://twitter.com/YourID" target="_blank" class="value">@Your_ID</a>
+                </div>
+                <div class="footer-item hover-effect">
+                    <span class="label">Mail</span>
+                    <span class="value">example@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 Shogo Kuwata</p>
+                <div class="footer-logos"></div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
